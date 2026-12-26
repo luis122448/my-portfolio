@@ -1,6 +1,69 @@
 <section class="space-y-4 sm:space-y-0">
   <h3 class="section-title">Mis Proyectos</h3>
   <section class="bg-white dark:bg-gray-900 flex-col space-y-8">
+    <article class="grid grid-cols-2 gap-x-4 items-center sm:mx-6 py-2 sm:py-0">
+      <div class="col-span-1">
+        <h2 class="project-title">
+          Plataforma Kubernetes HA Self-Hosted<br /><span class="text-cyan-600 italic"
+            >Homelab DevOps & Seguridad</span
+          >
+        </h2>
+      </div>
+      <div class="col-span-1 p-4 flex justify-end">
+        <app-stack-tech
+          [stackTechs]="['kubernetes', 'docker', 'linux', 'git']"
+        ></app-stack-tech>
+      </div>
+    </article>
+    <article class="project-container">
+      <div class="mt-4 md:mt-0">
+        <ul class="basic-text list-none md:list-disc list-outside">
+          <li>
+            Clúster Kubernetes multi-master en alta disponibilidad con kubeadm y
+            Containerd, sobre hardware heterogéneo (x86 + ARM64 Raspberry Pi)
+          </li>
+          <li>
+            Aprovisionamiento y actualización de nodos automatizados con Ansible
+          </li>
+          <li>
+            Red con Cilium (eBPF) y Gateway API, MetalLB y HAProxy + Keepalived
+            para el API server en HA
+          </li>
+          <li>
+            Almacenamiento distribuido con Rook-Ceph y NFS CSI
+          </li>
+          <li>
+            Builds multi-arquitectura con Docker Buildx y Helm para el despliegue
+            de servicios
+          </li>
+        </ul>
+      </div>
+      <div class="mt-4 md:mt-0">
+        <ul class="basic-text list-none md:list-disc list-outside">
+          <li>
+            CI/CD con GitLab self-hosted: 6 runners segregados por entorno y
+            arquitectura, con Harbor como registry privado
+          </li>
+          <li>
+            Pre-receive hooks que bloquean secretos, llaves y archivos .env antes
+            de llegar al repositorio
+          </li>
+          <li>
+            TLS wildcard automatizado con cert-manager y Let's Encrypt (DNS-01)
+          </li>
+          <li>
+            Autenticación centralizada con OAuth2 Proxy y OIDC para los servicios
+            protegidos
+          </li>
+          <li>
+            Gestión de secretos con HashiCorp Vault y exposición a internet
+            mediante túnel inverso, sin abrir puertos del entorno local
+          </li>
+        </ul>
+      </div>
+    </article>
+  </section>
+  <section class="bg-white dark:bg-gray-900 flex-col space-y-8">
     <article class="grid grid-cols-2 gap-x-4 h-28 sm:h-12 sm:mx-6 py-2 sm:py-0">
       <div class="col-span-1">
         <h2 class="project-title">
