@@ -1,27 +1,31 @@
-# MyPortfolio
+# my-portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.20.
+Personal portfolio of Luis Calvo, DevOps & Cybersecurity Engineer. Live at **https://bbg.pe**.
 
-## Development server
+> Before changing anything, read [GUIDELINES.md](GUIDELINES.md): the stack is frozen (security patches only).
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Stack
 
-## Code scaffolding
+- Angular 18 with SSR + prerender (`@angular/ssr`, Express server in `server.ts`)
+- Tailwind CSS 3, Flowbite, Swiper
+- Docker image (`Dockerfile`) deployed to Kubernetes (`kubernetes/`) by GitLab CI (`.gitlab-ci.yml`)
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Development
 
-## Build
+```bash
+npm install
+npm start            # dev server at http://localhost:4200
+npm run build        # production build (SSR + prerender) into dist/
+npm run serve:ssr:my-portfolio   # serve the build at http://localhost:4000
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## SEO and sharing
 
-## Running unit tests
+- Meta tags, Open Graph, Twitter card and JSON-LD live in `src/index.html`.
+- Share preview image (WhatsApp, LinkedIn, etc.): `public/assets/images/og-image.jpg` (1200×630).
+- Icons: `public/favicon.ico`, `public/assets/images/favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `public/site.webmanifest`.
+- `src/robots.txt` and `src/sitemap.xml`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Deploy
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Push to `main` on GitLab (`git.bbg.pe`). The pipeline builds the image and deploys it to production.
