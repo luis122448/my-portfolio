@@ -11,6 +11,7 @@
       </div>
       <div class="col-span-1 p-4 flex justify-end">
         <app-stack-tech
+          class="[&>section]:flex-wrap [&>section]:justify-end [&>section]:gap-2 [&>section]:space-x-0"
           [stackTechs]="['kubernetes', 'docker', 'linux', 'git']"
         ></app-stack-tech>
       </div>
@@ -90,6 +91,7 @@
       </div>
       <div class="col-span-1 sm:p-4 flex justify-end">
         <app-stack-tech
+          class="[&>section]:flex-wrap [&>section]:justify-end [&>section]:gap-2 [&>section]:space-x-0"
           [stackTechs]="[
             'postgresql',
             'redis',
@@ -118,7 +120,7 @@
             …)
           </li>
           <li>
-            • Autenticación y autorización de usuarios con roles y permisos
+            Autenticación y autorización de usuarios con roles y permisos
           </li>
         </ul>
         <a
@@ -140,14 +142,15 @@
     <article class="grid grid-cols-2 gap-x-4 items-center sm:mx-6 py-2 sm:py-0">
       <div class="col-span-1">
         <h2 class="project-title">
-          Sistema de Capacitacion<br /><span class="text-cyan-600 italic"
+          Academia Online con Streaming de Video<br /><span class="text-cyan-600 italic"
             >Pro Learn Tracker</span
           >
         </h2>
       </div>
       <div class="col-span-1 p-4 flex justify-end">
         <app-stack-tech
-          [stackTechs]="['postgresql', 'springio', 'angular', 'docker']"
+          class="[&>section]:flex-wrap [&>section]:justify-end [&>section]:gap-2 [&>section]:space-x-0"
+          [stackTechs]="['angular', 'react', 'springio', 'fastapi', 'ffmpeg', 'nginx', 'postgresql', 'kubernetes']"
         ></app-stack-tech>
       </div>
     </article>
@@ -156,12 +159,28 @@
       <div class="mt-4 md:mt-0">
         <ul class="basic-text list-none md:list-disc list-outside">
           <li>
-            Implementacion de modulos, cursos y clases personalizable por
-            usuario
+            Academia con módulos, cursos y clases en video, progreso real
+            visto, comentarios por clase y exámenes cronometrados con
+            resultado al instante
           </li>
-          <li>Seguimiento y control de la asistencia y participacion</li>
-          <li>Examenes, quiz y control de evaluacion</li>
-          <li>Sistema de certificacion y verificacion</li>
+          <li>
+            Reproductor de video propio (React + hls.js) distribuido como Web
+            Component: streaming HLS adaptativo, selector de calidad, atajos
+            de teclado y reanudación
+          </li>
+          <li>
+            Servicio de medios en FastAPI: subida en streaming y
+            transcodificación a HLS (480p/720p) con ffmpeg en un worker con
+            cola y reintentos
+          </li>
+          <li>
+            Entrega segura con nginx secure_link: URLs firmadas que caducan,
+            sin exponer los archivos
+          </li>
+          <li>
+            API REST en Spring Boot con JWT + 2FA, compartida con el servicio
+            de medios; desplegado en Kubernetes con GitLab CI y Harbor
+          </li>
         </ul>
         <a
           href="https://platform-training.bbg.pe"
@@ -189,6 +208,7 @@
       </div>
       <div class="col-span-1 p-4 flex justify-end">
         <app-stack-tech
+          class="[&>section]:flex-wrap [&>section]:justify-end [&>section]:gap-2 [&>section]:space-x-0"
           [stackTechs]="['oracle', 'sqlite', 'python', 'angular', 'docker']"
         ></app-stack-tech>
       </div>
@@ -232,6 +252,7 @@
       </div>
       <div class="col-span-1 p-4 flex justify-end">
         <app-stack-tech
+          class="[&>section]:flex-wrap [&>section]:justify-end [&>section]:gap-2 [&>section]:space-x-0"
           [stackTechs]="['oracle', 'python', 'javascript', 'docker']"
         ></app-stack-tech>
       </div>

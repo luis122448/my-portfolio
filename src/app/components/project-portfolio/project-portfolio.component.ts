@@ -23,7 +23,9 @@ export class ProjectPortfolioComponent {
     '/assets/project/pro-learn-tracker/2.webp',
     '/assets/project/pro-learn-tracker/3.webp',
     '/assets/project/pro-learn-tracker/4.webp',
-    '/assets/project/pro-learn-tracker/5.webp'
+    '/assets/project/pro-learn-tracker/5.webp',
+    '/assets/project/pro-learn-tracker/6.webp',
+    '/assets/project/pro-learn-tracker/7.webp'
   ];
 
   urlSqlReportDashboard = [
