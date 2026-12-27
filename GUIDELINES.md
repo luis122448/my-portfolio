@@ -17,7 +17,8 @@ Anything else is limited to content, styles, SEO/meta, assets and bug fixes with
 
 ## 2. Repository and deploys
 
-- The only remote is **GitLab** (`gitlab`, `git.bbg.pe`). GitHub is no longer used.
+- The source of truth is **GitLab** (remote `gitlab`, `git.bbg.pe`). Work, branches and merges happen there.
+- GitHub (`github.com/luis122448/my-portfolio`) is a **read-only mirror** of `main`: never commit or open PRs there; sync it with `git push https://github.com/luis122448/my-portfolio.git main` after pushing to GitLab.
 - A push to `main` runs `.gitlab-ci.yml` and **deploys to production** (https://bbg.pe). Make sure `npm run build` passes before pushing.
 
 ## 3. Privacy
