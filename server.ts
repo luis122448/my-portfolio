@@ -34,6 +34,12 @@ export function app(): express.Express {
   server.get('**', express.static(browserDistFolder, {
     maxAge: '1y',
     index: 'index.html',
+    // HTML must be revalidated so SEO/meta changes reach crawlers (WhatsApp, Google) right away
+    setHeaders: (res, path) => {
+      if (path.endsWith('.html') || path.endsWith('.webmanifest')) {
+        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      }
+    },
   }));
 
   // All regular routes use the Angular engine
