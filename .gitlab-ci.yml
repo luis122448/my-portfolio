@@ -24,6 +24,8 @@ build-prod:
   script:
     - set -e
     - export VERSION="2.0.${CI_PIPELINE_IID}"
+    # DinD can take a few seconds to accept connections
+    - for i in $(seq 1 30); do docker info >/dev/null 2>&1 && break; sleep 2; done
     - echo "${DOCKER_PASSWORD_CLOUD}" | docker login "${DOCKER_REGISTRY_CLOUD}" -u "${DOCKER_USERNAME_CLOUD}" --password-stdin
     - export IMAGE="${DOCKER_REGISTRY_CLOUD}/my-portfolio/my-portfolio"
     - docker build --platform linux/amd64 -t "${IMAGE}:${VERSION}" -t "${IMAGE}:production" .
