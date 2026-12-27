@@ -17,19 +17,19 @@
     </article>
     <article class="project-container md:items-start">
       <a
-        href="/assets/project/kubernetes-platform/platform-architecture.svg"
+        href="/assets/project/kubernetes-platform/platform-overview.svg"
         target="_blank"
         rel="noopener"
-        class="block md:col-span-2 mt-4 md:mt-0"
+        class="block md:col-span-2 mt-4 md:mt-0 overflow-x-auto rounded-lg"
       >
         <img
-          src="/assets/project/kubernetes-platform/platform-architecture.svg"
-          alt="Diagrama de arquitectura de la plataforma Kubernetes self-hosted: tráfico de internet por DNS público y un túnel inverso en un VPS hacia el Gateway API del clúster, SSO con oauth2-proxy y GitLab, CI/CD con GitLab, runners y Harbor, y almacenamiento NFS y Ceph"
-          width="1583"
-          height="1090"
+          src="/assets/project/kubernetes-platform/platform-overview.svg"
+          alt="Diagrama de la plataforma Kubernetes self-hosted: los usuarios llegan por Cloudflare DNS y un túnel inverso en un VPS al Gateway API del clúster, con SSO mediante oauth2-proxy antes de las aplicaciones; el clúster kubeadm HA tiene control plane y workers x86 y ARM, y el CI/CD con GitLab y Harbor despliega en él"
+          width="1783"
+          height="572"
           loading="lazy"
           decoding="async"
-          class="w-full h-auto rounded-lg bg-white border border-gray-200 dark:border-gray-700"
+          class="w-full min-w-[720px] md:min-w-0 h-auto rounded-lg border border-gray-300 dark:border-gray-700"
         />
       </a>
       <div class="mt-4 md:mt-0">
