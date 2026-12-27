@@ -1,6 +1,3 @@
-default:
-  image: public.ecr.aws/docker/library/docker:24.0.7
-
 stages:
   - build
   - deploy
@@ -11,26 +8,27 @@ stages:
 
 build-prod:
   stage: build
-  tags: [self-hosted, linux, prod, amd64]
-  services:
-    - name: docker:24.0.7-dind
-      alias: docker
-      command: ["--host=tcp://0.0.0.0:2375", "--tls=false"]
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
+  tags: [self-hosted, linux, prod, amd64, builder]
+  # Kaniko: the amd64 runner is unprivileged, so no Docker-in-Docker
+  image:
+    name: ghcr.io/osscontainertools/kaniko:v1.29.3-debug
+    entrypoint: [""]
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   script:
     - set -e
     - export VERSION="2.0.${CI_PIPELINE_IID}"
-    # DinD can take a few seconds to accept connections
-    - for i in $(seq 1 30); do docker info >/dev/null 2>&1 && break; sleep 2; done
-    - echo "${DOCKER_PASSWORD_CLOUD}" | docker login "${DOCKER_REGISTRY_CLOUD}" -u "${DOCKER_USERNAME_CLOUD}" --password-stdin
     - export IMAGE="${DOCKER_REGISTRY_CLOUD}/my-portfolio/my-portfolio"
-    - docker build --platform linux/amd64 -t "${IMAGE}:${VERSION}" -t "${IMAGE}:production" .
-    - docker push "${IMAGE}:${VERSION}"
-    - docker push "${IMAGE}:production"
+    - AUTH=$(printf '%s:%s' "$DOCKER_USERNAME_CLOUD" "$DOCKER_PASSWORD_CLOUD" | base64 | tr -d '\n')
+    - printf '{"auths":{"%s":{"auth":"%s"}}}' "$DOCKER_REGISTRY_CLOUD" "$AUTH" > /kaniko/.docker/config.json
+    - |
+      /kaniko/executor \
+        --context "$CI_PROJECT_DIR" \
+        --dockerfile "$CI_PROJECT_DIR/Dockerfile" \
+        --destination "${IMAGE}:${VERSION}" \
+        --destination "${IMAGE}:production" \
+        --cache=true \
+        --cache-repo "${IMAGE}-cache"
 
 deploy-prod:
   stage: deploy
