@@ -1,0 +1,50 @@
+default:
+  image: public.ecr.aws/docker/library/docker:24.0.7
+
+stages:
+  - build
+  - deploy
+
+# ==============================================================
+# PRODUCTION (branch: main) - bbg.pe, lcalvo.dev, lcalvo.com
+# ==============================================================
+
+build-prod:
+  stage: build
+  tags: [self-hosted, linux, prod, amd64]
+  services:
+    - name: docker:24.0.7-dind
+      alias: docker
+      command: ["--host=tcp://0.0.0.0:2375", "--tls=false"]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - set -e
+    - export VERSION="2.0.${CI_PIPELINE_IID}"
+    - echo "${DOCKER_PASSWORD_CLOUD}" | docker login "${DOCKER_REGISTRY_CLOUD}" -u "${DOCKER_USERNAME_CLOUD}" --password-stdin
+    - export IMAGE="${DOCKER_REGISTRY_CLOUD}/my-portfolio/my-portfolio"
+    - docker build --platform linux/amd64 -t "${IMAGE}:${VERSION}" -t "${IMAGE}:production" .
+    - docker push "${IMAGE}:${VERSION}"
+    - docker push "${IMAGE}:production"
+
+deploy-prod:
+  stage: deploy
+  tags: [self-hosted, linux, lite, prod]
+  image: alpine/k8s:1.32.0
+  environment:
+    name: production
+    url: https://bbg.pe
+  needs: [build-prod]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - set -e
+    - export VERSION="2.0.${CI_PIPELINE_IID}"
+    - mkdir -p ~/.kube
+    - echo "$KUBE_CONFIG" | base64 -d > ~/.kube/config
+    - kubectl config use-context ctx-production
+    - kubectl -n my-portfolio set image deployment/my-portfolio-web my-portfolio-web="${DOCKER_REGISTRY_CLOUD}/my-portfolio/my-portfolio:${VERSION}"
+    - kubectl -n my-portfolio rollout status deployment/my-portfolio-web --timeout=300s
